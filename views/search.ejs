@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title><%= title %> "<%= keyword %>"</title>
+    <link rel="stylesheet" href="/public/stylesheets/style.css" />
+  </head>
+  <body>
+    <main class="searchResult">
+      <header class="searchResultHeader">
+        <h1 class="searchResultHeaderTitle">
+          キーワード検索結果「<%= keyword %>」
+        </h1>
+      </header>
+
+      <section class="postList">
+        <% if (results.length) { %>
+          <% results.forEach(function(post) { %>
+            <article class="postCard">
+              <div class="postCardTitle">
+                <h3><%= post.title %></h3>
+              </div>
+              <p class="postCardDate">投稿日：<%= post.date %></p>
+              <p class="postCardNaiyou"><%= post.content %></p>
+            </article>
+          <% }); %>
+        <% } else { %>
+          <p class="message">該当する投稿がありませんでした。</p>
+        <% } %>
+      </section>
+
+      <a class="backbutton" href="/">戻る</a>
+    </main>
+  </body>
+</html>

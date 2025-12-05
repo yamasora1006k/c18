@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title><%= title %></title>
+  </head>
+  <link rel="stylesheet" href="../public/stylesheets/style.css" />
+  <body>
+    <main class="page">
+      <header class="header">
+        <h1><%= title %></h1>
+        <form class="searchform" action="/search" method="POST">
+          <label class="visually-hidden" for="keyword">キーワード検索</label>
+          <input
+            id="keyword"
+            name="keyword"
+            type="text"
+            placeholder="キーワード検索"
+            autocomplete="off"
+          />
+          <button type="submit">検索</button>
+        </form>
+      </header>
+
+      <section class="newPost">
+        <h2>新しいブログを追加</h2>
+        <form action="/posts" method="POST" class="newPostForm">
+          <label>
+            タイトル：
+            <input name="title" type="text" required />
+          </label>
+          <label>
+            投稿日：
+            <input name="date" type="date" value="<%= today %>" required />
+          </label>
+          <label>
+            内容：
+            <textarea name="content" rows="4" required></textarea>
+          </label>
+          <button type="submit">追加</button>
+        </form>
+      </section>
+
+      <section class="postList">
+        <% if (posts.length) { %>
+          <% posts.forEach(function(post) { %>
+            <article class="postCard">
+              <div class="postCardTitle">
+                <h3><%= post.title %></h3>
+              </div>
+              <p class="postCardDate">投稿日：<%= post.date %></p>
+              <p class="postCardNaiyou"><%= post.content %></p>
+            </article>
+          <% }); %>
+        <% } else { %>
+          <p class="message"><%= message %></p>
+        <% } %>
+      </section>
+    </main>
+  </body>
+</html>
